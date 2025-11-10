@@ -1,0 +1,198 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# Data files (containing personal information - NEVER COMMIT)
+data/
+!data/.gitkeep
+!data/README.md
+!data/sample/
+*.csv
+*.xlsx
+*.xls
+*.numbers
+!docs/src/*.numbers
+
+# Environment variables
+.env
+.env.local
+
+# Testing
+.coverage
+htmlcov/
+.tox/
+.nox/
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Reports and outputs
+reports/
+output/
+*.pdf
+*.png
+*.jpg
+!docs/**/*.png
+!docs/**/*.jpg
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials and secrets
+credentials/
+secrets/
+*.key
+*.pem
+
+# Personal information and sensitive data
+*personal*
+*confidential*
+*secret*
+*private*
+herp_*
+*evaluation*
+*candidate*
+*interview*
+*resume*
+*cv*
+*.personal.json
+*.sensitive.*
+pii_*
+*_pii.*
+
+# Additional data safety patterns
+**/data/**/*.csv
+**/data/**/*.xlsx
+**/data/**/*.json
+src/**/*.csv
+src/**/*.xlsx
+src/herp_*
+src/*evaluation*
+src/*candidate*
+
+# Analysis Cache
+cache/
+*.cache
+
+# Node.js and Web
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# FastAPI and Web server
+uvicorn.pid
+*.sock
+
+# AI/ML Model files
+models/
+checkpoints/
+*.bin
+*.safetensors
+*.h5
+*.onnx
+*.tflite
+
+# Sentence Transformers Cache
+.cache/
+sentence_transformers/
+
+# Analysis outputs
+*.json.bak
+analysis_results_*.json
+
+# System files
+Thumbs.db
+Desktop.ini
+
+# PyTorch
+*.pt
+*.pth
+
+# Transformers cache
+transformers_cache/
+
+# Local development
+local_settings.py
+.local/
+.pytest_cache/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Jupyter output
+*.nbconvert.py
+
+# Streamlit
+.streamlit/
+
+# Large files (use Git LFS instead)
+*.bin
+*.model
+*.weights
+
+# IDE specific
+.fleet/
+.idea/
+*.sublime-*
+
+# OS generated files
+.directory
+.Spotlight-V100
+.Trashes
+ehthumbs.db

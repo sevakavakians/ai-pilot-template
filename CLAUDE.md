@@ -14,22 +14,30 @@ Define project-specific terms and concepts here:
 
 ## Common Development Commands
 
+### Initial Setup
+```bash
+# First-time initialization
+./init.sh
+
+# Install dependencies
+make install
+```
+
 ### Building and Running
 ```bash
 # Build the project
 make build
 
-# Run the project
-./run.sh
+# Run analysis commands
+./run.sh summary                    # Get data summary
+./run.sh analyze-candidacies       # Analyze candidacy data
+./run.sh analyze-evaluations       # Analyze evaluation data
 
-# Start development server
-make dev
+# Run all analyses
+make analyze-all
 
-# Stop services
-[STOP_COMMAND]
-
-# Check status
-[STATUS_COMMAND]
+# Start Jupyter notebook
+make notebook
 ```
 
 ### Testing
@@ -38,16 +46,16 @@ make dev
 make test
 
 # Run unit tests
-[TEST_UNIT_COMMAND]
+make test-unit
 
 # Run integration tests
-[TEST_INTEGRATION_COMMAND]
+make test-integration
 
 # Run specific test file
-[TEST_FILE_COMMAND]
+pytest tests/test_loader.py -v
 
 # Generate coverage report
-[COVERAGE_COMMAND]
+pytest --cov=src --cov-report=html
 ```
 
 ### Code Quality
@@ -56,13 +64,16 @@ make test
 make lint
 
 # Run type checking
-[TYPECHECK_COMMAND]
+make check
 
 # Format code
-[FORMAT_COMMAND]
+make format
 
-# Run security checks
-[SECURITY_COMMAND]
+# Run flake8 linter
+flake8 src/ tests/
+
+# Run mypy type checker
+mypy src/
 ```
 
 ## Architecture Overview
@@ -74,25 +85,29 @@ make lint
 
 ### Core Components
 
-1. **[COMPONENT_1]** (`[PATH]`)
-   - [DESCRIPTION]
-   - [RESPONSIBILITIES]
+1. **Data Loader** (`src/data/loader.py`)
+   - Loads HERP candidacy and evaluation data from CSV/Numbers files
+   - Handles data preprocessing and type conversion
+   - Supports multiple file formats (CSV, Excel, Numbers)
 
-2. **[COMPONENT_2]** (`[PATH]`)
-   - [DESCRIPTION]
-   - [RESPONSIBILITIES]
+2. **Candidacy Analyzer** (`src/analysis/candidacy_analyzer.py`)
+   - Analyzes application channels and effectiveness
+   - Evaluates scout vs direct application patterns
+   - Generates comprehensive candidacy reports
 
-3. **[COMPONENT_3]** (`[PATH]`)
-   - [DESCRIPTION]
-   - [RESPONSIBILITIES]
+3. **Evaluation Analyzer** (`src/analysis/evaluation_analyzer.py`)
+   - Analyzes evaluation scores and distributions
+   - Tracks evaluator patterns and biases
+   - Identifies pass/fail patterns and trends
 
 ### Technology Stack
-- **Language**: Python
-- **Framework**: [FRAMEWORK]
-- **Database**: [DATABASE]
-- **Cache**: [CACHE]
-- **Queue**: [QUEUE]
-- **Cloud**: [CLOUD_PROVIDER]
+- **Language**: Python 3.11 (3.10-3.12 supported)
+- **Data Processing**: pandas, numpy
+- **Visualization**: matplotlib, seaborn, plotly
+- **Statistics**: scipy, scikit-learn, statsmodels
+- **Testing**: pytest, pytest-cov
+- **Code Quality**: black, flake8, mypy
+- **Notebook**: Jupyter
 
 ## Development Workflow
 
@@ -120,11 +135,15 @@ make lint
 
 ## Important Files and Locations
 
-- Main entry point: `[ENTRY_POINT]`
-- Configuration: `[CONFIG_PATH]`
-- Tests: `[TESTS_PATH]`
-- Documentation: `[DOCS_PATH]`
-- Scripts: `[SCRIPTS_PATH]`
+- Main entry point: `src/main.py`
+- Data loaders: `src/data/`
+- Analysis modules: `src/analysis/`
+- Tests: `tests/`
+- Documentation: `docs/`
+- Planning docs: `planning-docs/`
+- Data files: `src/data/` or `docs/src/`
+- Reports output: `reports/`
+- Notebooks: `notebooks/`
 
 ## Automated Planning System Protocol
 

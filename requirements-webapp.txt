@@ -1,0 +1,47 @@
+# Web Application Dependencies
+# Core requirements from requirements-core.txt + web-specific packages
+
+# Core data analysis (from requirements-core.txt)
+pandas==2.1.4
+numpy==1.26.4
+openpyxl==3.1.2  # For reading Excel/Numbers files
+numbers-parser==4.16.2  # Native support for Apple Numbers (.numbers) spreadsheets
+
+# Data visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+plotly==5.18.0
+
+# Statistical analysis
+scipy==1.11.4
+scikit-learn==1.3.2
+statsmodels==0.14.1
+
+# Text Analysis for Keyword Extraction
+sentence-transformers==2.7.0  # For semantic similarity
+janome==0.5.0  # Japanese text processing
+# mecab-python3==1.0.8  # Commented out due to installation issues
+# fugashi==1.3.0  # Commented out due to installation issues  
+# wordcloud==1.9.2  # Commented out due to installation issues
+
+# Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
+click==8.1.7
+
+# Web Framework and API
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6  # For file uploads
+
+# Development tools
+pytest==7.4.3
+pytest-cov==4.1.0
+black==23.12.1
+flake8==7.0.0
+mypy==1.7.1
+
+# Jupyter support
+jupyter==1.0.0
+ipykernel==6.28.0
+nbformat==5.9.2

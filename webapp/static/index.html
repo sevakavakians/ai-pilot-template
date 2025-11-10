@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="container">
+                <h1><i class="fas fa-chart-line"></i> HR Analytics Dashboard</h1>
+                <div class="status-indicator" id="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">接続中...</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <div class="upload-grid">
+                        <div class="upload-card">
+                            <h3><i class="fas fa-users"></i> 候補者データ</h3>
+                            <div class="upload-area" id="candidacy-upload">
+                                <input type="file" id="candidacy-file" accept=".csv,.xlsx,.xls,.numbers" style="display: none;">
+                                <div class="upload-content" onclick="document.getElementById('candidacy-file').click()">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>ファイルをクリックまたはドラッグしてアップロード</p>
+                                    <span class="file-types">CSV, Excel, Numbers対応</span>
+                                </div>
+                                <div class="upload-status" id="candidacy-status"></div>
+                            </div>
+                        </div>
+
+                        <div class="upload-card">
+                            <h3><i class="fas fa-clipboard-check"></i> 評価データ</h3>
+                            <div class="upload-area" id="evaluation-upload">
+                                <input type="file" id="evaluation-file" accept=".csv,.xlsx,.xls,.numbers" style="display: none;">
+                                <div class="upload-content" onclick="document.getElementById('evaluation-file').click()">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>ファイルをクリックまたはドラッグしてアップロード</p>
+                                    <span class="file-types">CSV, Excel, Numbers対応</span>
+                                </div>
+                                <div class="upload-status" id="evaluation-status"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dashboard Section -->
+                <section class="dashboard-section" id="dashboard-section" style="display: none;">
+                    <div class="dashboard-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> ダッシュボード</h2>
+                        <button class="refresh-btn" onclick="loadAnalysisData()">
+                            <i class="fas fa-sync-alt"></i> データ更新
+                        </button>
+                    </div>
+
+                    <!-- Job Position Filter -->
+                    <div class="filter-section">
+                        <div class="filter-group">
+                            <label><i class="fas fa-filter"></i> 職種フィルタ:</label>
+                            <div class="multiselect-container">
+                                <div class="multiselect-display" id="multiselect-display" onclick="toggleMultiselect()">
+                                    <span class="selected-text">全て選択</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="multiselect-dropdown" id="multiselect-dropdown">
+                                    <div class="multiselect-header">
+                                        <button type="button" class="select-all-btn" onclick="selectAll()">全て選択</button>
+                                        <button type="button" class="clear-all-btn" onclick="clearAll()">クリア</button>
+                                    </div>
+                                    <div class="multiselect-search">
+                                        <input type="text" id="job-search" placeholder="職種を検索..." onkeyup="filterJobPositions()">
+                                    </div>
+                                    <div class="multiselect-options" id="multiselect-options">
+                                        <!-- Options will be populated dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                            <span id="filtered-count" class="filter-count">全データ表示中</span>
+                        </div>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="summary-cards" id="summary-cards">
+                        <!-- Dynamic summary cards will be inserted here -->
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>応募チャネル分布</h3>
+                            <div id="application-channels-chart" class="chart-container"></div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3>月別応募数推移</h3>
+                            <div id="timeline-chart" class="chart-container"></div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3>年齢分布</h3>
+                            <div id="age-distribution-chart" class="chart-container"></div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3>学歴分布</h3>
+                            <div id="education-distribution-chart" class="chart-container"></div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Tools Section -->
+                    <div class="analysis-tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="interviewer">面接官分析</button>
+                            <button class="tab-btn" data-tab="keyword">キーワード分析</button>
+                        </div>
+
+                        <div class="tab-content" id="interviewer-tab">
+                            <div class="analysis-details">
+                                <h3>面接官分析</h3>
+                                
+                                <div class="interviewer-dashboard" id="interviewer-dashboard" style="display: none;">
+                                    <div class="interviewer-stats" id="interviewer-stats">
+                                        <p>データ読み込み済み: <span id="stats-summary"></span></p>
+                                    </div>
+                                    
+                                    <div class="interviewer-list-section" id="interviewer-list-section">
+                                        <h4>面接官一覧</h4>
+                                        <div class="interviewer-filter">
+                                            <input type="text" id="interviewer-search" placeholder="面接官名で検索..." 
+                                                   onkeyup="filterInterviewers()">
+                                        </div>
+                                        <div id="interviewer-list" class="interviewer-grid"></div>
+                                    </div>
+
+                                    <div class="interviewer-detail-section" id="interviewer-detail-section" style="display: none;">
+                                        <div class="detail-header">
+                                            <button class="btn-secondary" onclick="showInterviewerList()">
+                                                <i class="fas fa-arrow-left"></i> 一覧に戻る
+                                            </button>
+                                            <h4 id="interviewer-detail-title"></h4>
+                                        </div>
+                                        <div id="interviewer-evaluations" class="evaluations-list"></div>
+                                    </div>
+                                </div>
+
+                                <div id="interviewer-loading" class="text-center">
+                                    <p>面接官データを読み込み中...</p>
+                                </div>
+
+                                <div id="interviewer-no-data" class="text-center" style="display: none;">
+                                    <p>面接官データがありません。passed_by_sab_results.csvをデータディレクトリに配置してください。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="keyword-tab" style="display: none;">
+                            <div class="analysis-details">
+                                <h3>キーワード分析</h3>
+                                
+                                <div class="keyword-dashboard" id="keyword-dashboard" style="display: none;">
+                                    <!-- Summary Stats -->
+                                    <div class="keyword-summary" id="keyword-summary">
+                                        <div class="summary-cards">
+                                            <div class="summary-card">
+                                                <h4>分析対象面接官</h4>
+                                                <div class="value" id="analyzed-interviewers">-</div>
+                                                <div class="subtitle">キーワード抽出済み</div>
+                                            </div>
+                                            <div class="summary-card">
+                                                <h4>評価観点分布</h4>
+                                                <div class="value" id="evaluation-focus-count">-</div>
+                                                <div class="subtitle">主要カテゴリ数</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Interviewer Selection -->
+                                    <div class="interviewer-selection-section">
+                                        <h4>面接官選択</h4>
+                                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                            <select id="keyword-interviewer-select" class="interviewer-selector">
+                                                <option value="">面接官を選択してください</option>
+                                            </select>
+                                            <button class="btn-primary" id="analyze-keywords-btn">
+                                                <i class="fas fa-search"></i> キーワード分析実行
+                                            </button>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                            <button class="btn-secondary" id="precompute-keywords-btn">
+                                                <i class="fas fa-cogs"></i> 全面接官分析実行
+                                            </button>
+                                            <span id="precompute-status" class="text-muted" style="font-size: 0.9rem;"></span>
+                                        </div>
+                                        <p>分析可能面接官数: <span id="analyzed-interviewers">0</span>名</p>
+                                    </div>
+
+                                    <!-- Analysis Results -->
+                                    <div class="keyword-results" id="keyword-results" style="display: none;">
+                                        <div class="keyword-analysis-grid">
+                                            <!-- Word Cloud Section -->
+                                            <div class="analysis-card">
+                                                <h5>頻出キーワード</h5>
+                                                <div id="keyword-wordcloud" class="wordcloud-container"></div>
+                                            </div>
+
+                                            <!-- Category Analysis -->
+                                            <div class="analysis-card">
+                                                <h5>評価観点分析</h5>
+                                                <div id="category-chart" class="chart-container"></div>
+                                            </div>
+
+                                            <!-- Top Keywords -->
+                                            <div class="analysis-card">
+                                                <h5>重要キーワード Top 10</h5>
+                                                <div id="top-keywords-list" class="keywords-list"></div>
+                                            </div>
+
+                                            <!-- Distinctive Keywords -->
+                                            <div class="analysis-card">
+                                                <h5>特徴的キーワード (TF-IDF)</h5>
+                                                <div id="distinctive-keywords-list" class="keywords-list"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Comparison Section -->
+                                    <div class="keyword-comparison" id="keyword-comparison" style="display: none;">
+                                        <h4>面接官間比較</h4>
+                                        <div class="comparison-controls">
+                                            <button class="btn-secondary" id="show-comparison-btn">
+                                                <i class="fas fa-chart-bar"></i> 比較表示
+                                            </button>
+                                        </div>
+                                        <div id="comparison-chart" class="chart-container"></div>
+                                    </div>
+                                </div>
+
+                                <div id="keyword-loading" class="text-center">
+                                    <p>キーワード分析を準備中...</p>
+                                </div>
+
+                                <div id="keyword-no-data" class="text-center" style="display: none;">
+                                    <p>分析に必要なデータが見つかりません。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading-overlay" style="display: none;">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>データを処理中...</p>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div class="notification-toast" id="notification-toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

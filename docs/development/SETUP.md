@@ -6,9 +6,12 @@
 
 ## Prerequisites
 
+> **Python version**: Use Python 3.10–3.12 (project tooling is validated against 3.11). Python 3.13+ currently triggers pandas build failures because upstream wheels are not published yet.
+
 ### Required Software
 | Software | Version | Installation | Verification |
 |----------|---------|-------------|--------------|
+| Python | 3.10–3.12 | `brew install python@3.11` or [python.org](https://www.python.org/downloads/) | `python3 --version` |
 | Node.js | 18.x LTS | [nodejs.org](https://nodejs.org) | `node --version` |
 | npm | 9.x | Comes with Node.js | `npm --version` |
 | Git | 2.x | [git-scm.com](https://git-scm.com) | `git --version` |
