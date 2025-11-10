@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-[PROJECT_NAME] - [PROJECT_DESCRIPTION]
+HR-analysis - A new software project
 
 ## Key Terminology
 
@@ -17,13 +17,13 @@ Define project-specific terms and concepts here:
 ### Building and Running
 ```bash
 # Build the project
-[BUILD_COMMAND]
+make build
 
 # Run the project
-[RUN_COMMAND]
+./run.sh
 
 # Start development server
-[DEV_COMMAND]
+make dev
 
 # Stop services
 [STOP_COMMAND]
@@ -35,7 +35,7 @@ Define project-specific terms and concepts here:
 ### Testing
 ```bash
 # Run all tests
-[TEST_ALL_COMMAND]
+make test
 
 # Run unit tests
 [TEST_UNIT_COMMAND]
@@ -53,7 +53,7 @@ Define project-specific terms and concepts here:
 ### Code Quality
 ```bash
 # Run linter
-[LINT_COMMAND]
+make lint
 
 # Run type checking
 [TYPECHECK_COMMAND]
@@ -87,7 +87,7 @@ Define project-specific terms and concepts here:
    - [RESPONSIBILITIES]
 
 ### Technology Stack
-- **Language**: [PRIMARY_LANGUAGE]
+- **Language**: Python
 - **Framework**: [FRAMEWORK]
 - **Database**: [DATABASE]
 - **Cache**: [CACHE]
@@ -97,8 +97,8 @@ Define project-specific terms and concepts here:
 ## Development Workflow
 
 1. Make changes to source files
-2. Run tests with `[TEST_COMMAND]`
-3. Check linting with `[LINT_COMMAND]`
+2. Run tests with `make test`
+3. Check linting with `make lint`
 4. Commit changes with descriptive messages
 5. Push to feature branch and create PR
 
@@ -208,7 +208,7 @@ Use the Task tool with subagent_type="test-analyst" when:
 
 ### ✅ CORRECT WORKFLOW:
 ```
-❌ WRONG: Bash("[TEST_COMMAND]")
+❌ WRONG: Bash("make test")
 ❌ WRONG: Bash("npm test")
 ❌ WRONG: Bash("python -m pytest")
 
